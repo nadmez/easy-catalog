@@ -26,7 +26,7 @@ Covers `src/utils/image-url.js`, `src/hooks/use-catalog-search-params.js`, `src/
 - `useProducts(params)` in `src/hooks/use-products.js` must call `useQuery` with `queryKey: ["products", normalizedParams]`, `placeholderData: keepPreviousData`, and a `queryFn` that obtains the indexed catalogue via `queryClient.ensureQueryData(catalogQueryOptions())` and returns `queryProducts(indexedCatalog, normalizedParams)`.
 - `src/App.js` must render a debug catalogue listing view on `/urunlerimiz` and `/kategori/:slug` that reads `useCatalogSearchParams()` and `:slug` (when on `/kategori/:slug`), queries `useProducts`, and renders the total count in `<p data-testid="debug-result-count">` formatted as `"<total> ürün bulundu"`, an active filter/page summary in `data-testid="debug-filter-summary"`, and the current page's products in `<ul data-testid="debug-product-list">`.
 - Each item in `<ul data-testid="debug-product-list">` must display the product's `name`, `sku`, price range (`priceMin` / `priceMax`), and an `<img>` element whose `src` is resolved via `resolveAssetUrl(product.images[0])` with `onError={handleImageError}`.
-- `src/App.js` must preserve the existing `/` placeholder route and heading (`Katalog Sitesi` and `data-testid="scss-demo-box"`) so existing smoke tests in `src/App.test.js` continue to pass.
+- `src/App.js` must preserve the existing `/` placeholder route and heading (`Easy Catalog` and `data-testid="scss-demo-box"`) so existing smoke tests in `src/App.test.js` continue to pass.
 
 ## Edge cases and error handling
 

@@ -17,7 +17,7 @@ function legacySettings(catalog) {
     (catalog?.categories || []).map((category) => [category.slug, category])
   );
   return {
-    siteName: "Katalog Sitesi",
+    siteName: "Easy Catalog",
     tagline: "Ürünlerinizi sergilemek için hazır katalog şablonu.",
     metaTitle: DEFAULT_PAGE_TITLE,
     metaDescription: DEFAULT_META_DESCRIPTION,

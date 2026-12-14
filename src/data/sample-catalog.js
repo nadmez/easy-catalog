@@ -11,9 +11,9 @@ export function createSampleCatalog() {
     version: SAMPLE_VERSION,
     siteSettings: {
       ...defaultSiteSettings(),
-      siteName: "Katalog Sitesi",
+      siteName: "Easy Catalog",
       tagline: "Ürünlerinizi sergilemek için hazır katalog şablonu.",
-      metaTitle: "Katalog Sitesi",
+      metaTitle: "Easy Catalog",
       metaDescription:
         "Örnek kategori, nitelik ve ürünlerle hazırlanmış katalog şablonu.",
       contact: {

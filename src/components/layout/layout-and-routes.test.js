@@ -93,10 +93,10 @@ function createChromeCatalog() {
   return {
     version: "chrome",
     siteSettings: {
-      siteName: "Katalog Sitesi",
+      siteName: "Easy Catalog",
       tagline:
         "Yerli üretim modern LED avize, plafonyer, lineer aydınlatma, aplik ve masa lambası koleksiyonları.",
-      metaTitle: "Katalog Sitesi",
+      metaTitle: "Easy Catalog",
       metaDescription: "",
       currency: "TRY",
       locale: "tr-TR",
@@ -306,7 +306,7 @@ describe("src/data/navigation.js", () => {
 });
 
 describe("Header component", () => {
-  it("renders site-header and brand-logo linking to '/' with text containing 'Katalog'", () => {
+  it("renders site-header and brand-logo linking to '/' with text containing 'Easy Catalog'", () => {
     renderChrome(<Header />);
 
     const header = screen.getByTestId("site-header");
@@ -314,7 +314,7 @@ describe("Header component", () => {
 
     const logo = screen.getByTestId("brand-logo");
     expect(logo).toHaveAttribute("href", "/");
-    expect(logo).toHaveTextContent(/Katalog/i);
+    expect(logo).toHaveTextContent(/Easy Catalog/i);
   });
 
   it("renders desktop-mega-menu nav with all 6 top-level categories and all 11 child categories, without Tüm Ürünler", () => {
@@ -693,7 +693,7 @@ describe("Layout and App route table", () => {
     expect(backHomeLink).toHaveAttribute("href", "/");
 
     expect(
-      screen.queryByRole("heading", { name: /Katalog Sitesi/i })
+      screen.queryByRole("heading", { name: /Easy Catalog/i })
     ).not.toBeInTheDocument();
     expect(screen.getByTestId("site-footer")).toBeInTheDocument();
     unmount();

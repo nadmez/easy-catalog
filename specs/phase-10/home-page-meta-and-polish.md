@@ -12,7 +12,7 @@ Covers `src/pages/HomePage.js` (and `HOME_SHOWCASE_SECTIONS`), `src/hooks/use-pa
 
 - **Home Page (`src/pages/HomePage.js` wired to `<Route index element={<HomePage />} />` in `src/App.js`)**:
   - Must render the hero section (`<section data-testid="home-hero">` or `<header data-testid="home-hero">`) synchronously across all states (loading, error, and loaded):
-    - Renders `<h1>Katalog Sitesi</h1>`.
+    - Renders `<h1>Easy Catalog</h1>`.
     - Renders `<section data-testid="scss-demo-box" className="scss-demo-box ..." aria-label="Katalog önizleme kutusu">` containing `"Yerli Üretim LED Aydınlatma Kataloğu"` so existing smoke and layout route tests in `src/App.test.js` and `src/components/layout/layout-and-routes.test.js` continue to pass.
     - Renders a `"Tüm Ürünleri İncele"` call-to-action link (`<Link to="/urunlerimiz" data-testid="home-hero-cta">Tüm Ürünleri İncele</Link>`).
   - Must export `HOME_SHOWCASE_SECTIONS` from `src/pages/HomePage.js` with the three category showcase configurations in exact order:
@@ -26,14 +26,14 @@ Covers `src/pages/HomePage.js` (and `HOME_SHOWCASE_SECTIONS`), `src/hooks/use-pa
     - A product grid `<ul data-testid={`home-section-grid-${section.key}`}>` rendering up to `section.limit` products derived via `queryProducts(catalog, { categorySlug: section.categorySlug, perPage: 12 }).items.slice(0, section.limit)` using `<ProductCard key={product.id} product={product} catalog={catalog} />` (including quick view modal trigger and dialog support).
 - **Dynamic Page Title and Meta Description (`src/hooks/use-page-meta.js`)**:
   - Must export `usePageMeta({ title, description } = {})`:
-    - Sets `document.title` to `title ? (title.includes("Katalog Sitesi") ? title : `${title} | Katalog Sitesi`) : "Katalog Sitesi"` (treating empty or whitespace-only `title` strings as omitted).
+    - Sets `document.title` to `title ? (title.includes("Easy Catalog") ? title : `${title} | Easy Catalog`) : "Easy Catalog"` (treating empty or whitespace-only `title` strings as omitted).
     - Finds `<meta name="description">` in `document.head` (or creates and appends `<meta name="description">` to `document.head` if none exists) and sets its `content` attribute to the trimmed `description` string when non-empty, or to `"Yerli üretim modern LED avize, plafonyer, lineer aydınlatma ve aplik kataloğu."` when `description` is omitted, non-string, or whitespace-only.
   - Must be called unconditionally at the top level of each page component (before any early loading or error returns) to obey React's Rules of Hooks:
-    - `HomePage`: `title` is `"Katalog Sitesi"` (`document.title === "Katalog Sitesi"`), `description` is `"Yerli üretim modern LED avize, plafonyer, lineer aydınlatma ve aplik kataloğu."`.
-    - `ProductListingPage`: `title` is the active category's Turkish `name` (e.g. `"Led Avizeler"`, resulting in `document.title === "Led Avizeler | Katalog Sitesi"`) on `/kategori/:slug`, or `"Ürünlerimiz"` (`document.title === "Ürünlerimiz | Katalog Sitesi"`) on `/urunlerimiz`; `description` includes the category plain-text summary or a Turkish listing description containing the heading title.
-    - `ProductDetailPage`: `title` is `product.name` when the product is found (`document.title === "${product.name} | Katalog Sitesi"`), or `"Ürün Bulunamadı"` when `catalog` is loaded and the product slug does not exist (`document.title === "Ürün Bulunamadı | Katalog Sitesi"`); `description` uses the first non-empty highlight from `product.highlights` or a plain-text excerpt from `product.descriptionHtml` (stripped of `[embed]...[/embed]` shortcodes and HTML tags), falling back to the default catalogue description.
-    - `SearchResultsPage`: `title` is `"\"${params.search}\" Arama Sonuçları"` when `params.search` is non-empty (`document.title === "\"${params.search}\" Arama Sonuçları | Katalog Sitesi"`) or `"Arama Sonuçları"` when `params.search` is empty (`document.title === "Arama Sonuçları | Katalog Sitesi"`).
-    - `NotFoundPage` in `src/App.js`: `title` is `"Sayfa Bulunamadı"` (`document.title === "Sayfa Bulunamadı | Katalog Sitesi"`).
+    - `HomePage`: `title` is `"Easy Catalog"` (`document.title === "Easy Catalog"`), `description` is `"Yerli üretim modern LED avize, plafonyer, lineer aydınlatma ve aplik kataloğu."`.
+    - `ProductListingPage`: `title` is the active category's Turkish `name` (e.g. `"Led Avizeler"`, resulting in `document.title === "Led Avizeler | Easy Catalog"`) on `/kategori/:slug`, or `"Ürünlerimiz"` (`document.title === "Ürünlerimiz | Easy Catalog"`) on `/urunlerimiz`; `description` includes the category plain-text summary or a Turkish listing description containing the heading title.
+    - `ProductDetailPage`: `title` is `product.name` when the product is found (`document.title === "${product.name} | Easy Catalog"`), or `"Ürün Bulunamadı"` when `catalog` is loaded and the product slug does not exist (`document.title === "Ürün Bulunamadı | Easy Catalog"`); `description` uses the first non-empty highlight from `product.highlights` or a plain-text excerpt from `product.descriptionHtml` (stripped of `[embed]...[/embed]` shortcodes and HTML tags), falling back to the default catalogue description.
+    - `SearchResultsPage`: `title` is `"\"${params.search}\" Arama Sonuçları"` when `params.search` is non-empty (`document.title === "\"${params.search}\" Arama Sonuçları | Easy Catalog"`) or `"Arama Sonuçları"` when `params.search` is empty (`document.title === "Arama Sonuçları | Easy Catalog"`).
+    - `NotFoundPage` in `src/App.js`: `title` is `"Sayfa Bulunamadı"` (`document.title === "Sayfa Bulunamadı | Easy Catalog"`).
 - **Loading Skeletons and Error Recovery (`src/components/catalog/LoadingSkeleton.js` and pages)**:
   - Must export `LoadingSkeleton({ count = 6, variant = "grid" })` from `src/components/catalog/LoadingSkeleton.js`:
     - Renders `<div data-testid="catalog-loading-skeleton" aria-busy="true" data-variant={variant}>`.
@@ -49,7 +49,7 @@ Covers `src/pages/HomePage.js` (and `HOME_SHOWCASE_SECTIONS`), `src/hooks/use-pa
 
 ## Edge cases and error handling
 
-- When `HomePage` is rendered while `useCatalog()` is still pending (`isPending && !catalog`), `data-testid="home-hero"` (including `<h1>Katalog Sitesi</h1>`, `data-testid="scss-demo-box"`, and `data-testid="home-hero-cta"`) must still be present in the DOM synchronously alongside `<LoadingSkeleton />`.
+- When `HomePage` is rendered while `useCatalog()` is still pending (`isPending && !catalog`), `data-testid="home-hero"` (including `<h1>Easy Catalog</h1>`, `data-testid="scss-demo-box"`, and `data-testid="home-hero-cta"`) must still be present in the DOM synchronously alongside `<LoadingSkeleton />`.
 - When `HomePage` is rendered and `useCatalog()` fails (`isError === true`), `data-testid="home-hero"` must still be present in the DOM alongside `data-testid="catalog-error-state"`, and clicking `data-testid="catalog-retry-button"` must call `refetch()` to re-trigger the catalog fetch and recover into the showcase sections once resolved.
 - When a showcase category on `HomePage` has fewer than `section.limit` matching products (or `0` matching products in a minimal test fixture catalog), `data-testid={`home-section-${section.key}`}` and `data-testid={`home-section-grid-${section.key}`}` must still render cleanly with the available `<ProductCard />` items without throwing.
 - When `usePageMeta` is called multiple times across route transitions, it must update the existing `<meta name="description">` element in `document.head` rather than appending duplicate `<meta name="description">` tags.

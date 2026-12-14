@@ -4,9 +4,9 @@ export const ALLOWED_CURRENCIES = ["TRY", "USD", "EUR", "GBP"];
 
 export function defaultSiteSettings() {
   return {
-    siteName: "Katalog Sitesi",
+    siteName: "Easy Catalog",
     tagline: "Ürünlerinizi sergilemek için hazır katalog şablonu.",
-    metaTitle: "Katalog Sitesi",
+    metaTitle: "Easy Catalog",
     metaDescription: "Ürün kataloğu.",
     currency: "TRY",
     locale: "tr-TR",

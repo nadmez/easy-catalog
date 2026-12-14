@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export const DEFAULT_PAGE_TITLE = "Katalog Sitesi";
+export const DEFAULT_PAGE_TITLE = "Easy Catalog";
 export const DEFAULT_META_DESCRIPTION =
   "Her tür ürün için hazır ürün kataloğu.";
 
@@ -21,7 +21,7 @@ export function usePageMeta({
     const brand =
       typeof brandName === "string" && brandName.trim()
         ? brandName.trim()
-        : "Katalog Sitesi";
+        : "Easy Catalog";
     const fallbackTitle =
       typeof defaultTitle === "string" && defaultTitle.trim()
         ? defaultTitle.trim()

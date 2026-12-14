@@ -434,19 +434,19 @@ describe("usePageMeta hook and route-level metadata updates", () => {
   it("sets default title and meta description when omitted or whitespace-only, formats custom titles, and updates a single <meta name='description'> without duplicates", () => {
     const { rerender } = render(<MetaProbe />);
 
-    expect(document.title).toBe("Katalog Sitesi");
+    expect(document.title).toBe("Easy Catalog");
     let metaTags = document.head.querySelectorAll('meta[name="description"]');
     expect(metaTags).toHaveLength(1);
     expect(metaTags[0]).toHaveAttribute("content", DEFAULT_META_DESCRIPTION);
 
-    // Custom title without "Katalog Sitesi" appends " | Katalog Sitesi"
+    // Custom title without "Easy Catalog" appends " | Easy Catalog"
     rerender(
       <MetaProbe
         title="Plafonyer Modelleri"
         description="  Modern tavan plafonyer LED avizeler.  "
       />
     );
-    expect(document.title).toBe("Plafonyer Modelleri | Katalog Sitesi");
+    expect(document.title).toBe("Plafonyer Modelleri | Easy Catalog");
     metaTags = document.head.querySelectorAll('meta[name="description"]');
     expect(metaTags).toHaveLength(1);
     expect(metaTags[0]).toHaveAttribute(
@@ -454,21 +454,18 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       "Modern tavan plafonyer LED avizeler."
     );
 
-    // Title that already includes "Katalog Sitesi" is kept as-is
+    // Title that already includes "Easy Catalog" is kept as-is
     rerender(
-      <MetaProbe
-        title="Özel Koleksiyon | Katalog Sitesi"
-        description="   "
-      />
+      <MetaProbe title="Özel Koleksiyon | Easy Catalog" description="   " />
     );
-    expect(document.title).toBe("Özel Koleksiyon | Katalog Sitesi");
+    expect(document.title).toBe("Özel Koleksiyon | Easy Catalog");
     metaTags = document.head.querySelectorAll('meta[name="description"]');
     expect(metaTags).toHaveLength(1);
     expect(metaTags[0]).toHaveAttribute("content", DEFAULT_META_DESCRIPTION);
 
-    // Whitespace-only title falls back to "Katalog Sitesi"
+    // Whitespace-only title falls back to "Easy Catalog"
     rerender(<MetaProbe title="   " description={null} />);
-    expect(document.title).toBe("Katalog Sitesi");
+    expect(document.title).toBe("Easy Catalog");
     metaTags = document.head.querySelectorAll('meta[name="description"]');
     expect(metaTags).toHaveLength(1);
     expect(metaTags[0]).toHaveAttribute("content", DEFAULT_META_DESCRIPTION);
@@ -484,7 +481,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       initialEntries: ["/"],
       queryClient,
     });
-    expect(document.title).toBe("Katalog Sitesi");
+    expect(document.title).toBe("Easy Catalog");
     expect(
       document.head
         .querySelector('meta[name="description"]')
@@ -498,7 +495,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       queryClient,
     });
     expect(screen.getByTestId("not-found-page")).toBeInTheDocument();
-    expect(document.title).toBe("Sayfa Bulunamadı | Katalog Sitesi");
+    expect(document.title).toBe("Sayfa Bulunamadı | Easy Catalog");
     expect(
       document.head
         .querySelector('meta[name="description"]')
@@ -511,7 +508,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       initialEntries: ["/kategori/led-avizeler"],
       queryClient,
     });
-    expect(document.title).toBe("Led Avizeler | Katalog Sitesi");
+    expect(document.title).toBe("Led Avizeler | Easy Catalog");
     const catDescription =
       document.head
         .querySelector('meta[name="description"]')
@@ -528,7 +525,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       queryClient,
     });
     expect(document.title).toBe(
-      "Pablo Kare Plafonyer LED Avize | Katalog Sitesi"
+      "Pablo Kare Plafonyer LED Avize | Easy Catalog"
     );
     expect(
       document.head
@@ -542,7 +539,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       initialEntries: ["/urun/lineer-armatur-model-1"],
       queryClient,
     });
-    expect(document.title).toBe("Lineer Armatür Model 1 | Katalog Sitesi");
+    expect(document.title).toBe("Lineer Armatür Model 1 | Easy Catalog");
     const excerptMeta =
       document.head
         .querySelector('meta[name="description"]')
@@ -558,7 +555,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       initialEntries: ["/urun/olmayan-urun-slug"],
       queryClient,
     });
-    expect(document.title).toBe("Ürün Bulunamadı | Katalog Sitesi");
+    expect(document.title).toBe("Ürün Bulunamadı | Easy Catalog");
     unmountProductNotFound();
 
     // 6. Search with query: "/arama?q=pablo"
@@ -566,7 +563,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       initialEntries: ["/arama?q=pablo"],
       queryClient,
     });
-    expect(document.title).toBe('"pablo" Arama Sonuçları | Katalog Sitesi');
+    expect(document.title).toBe('"pablo" Arama Sonuçları | Easy Catalog');
     unmountSearchWithQuery();
 
     // 7. Search without query: "/arama"
@@ -574,7 +571,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       initialEntries: ["/arama"],
       queryClient,
     });
-    expect(document.title).toBe("Arama Sonuçları | Katalog Sitesi");
+    expect(document.title).toBe("Arama Sonuçları | Easy Catalog");
     unmountSearchEmpty();
 
     // 8. 404 NotFoundPage: "/olmayan-sayfa-404"
@@ -582,7 +579,7 @@ describe("usePageMeta hook and route-level metadata updates", () => {
       initialEntries: ["/olmayan-sayfa-404"],
       queryClient,
     });
-    expect(document.title).toBe("Sayfa Bulunamadı | Katalog Sitesi");
+    expect(document.title).toBe("Sayfa Bulunamadı | Easy Catalog");
 
     // Verify only a single <meta name="description"> exists after all transitions
     expect(

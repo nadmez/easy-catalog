@@ -37,7 +37,7 @@ describe("catalog template data", () => {
 
   it("builds the fixed sample catalog", () => {
     const catalog = createSampleCatalog();
-    expect(catalog.siteSettings.siteName).toBe("Katalog Sitesi");
+    expect(catalog.siteSettings.siteName).toBe("Easy Catalog");
     expect(catalog.siteSettings.contact).toEqual({
       address:
         "Uğur Mumcu Mahallesi 2274. Sokak No:12 D:1 Sultançiftliği Sultangazi/İSTANBUL",
@@ -263,9 +263,7 @@ describe("storefront template rendering", () => {
   it("reads the site name and category links from the catalog, including an empty category list", () => {
     const sample = createSampleCatalog();
     renderWithCatalog(<Header />, sample);
-    expect(screen.getByTestId("brand-logo")).toHaveTextContent(
-      "Katalog Sitesi"
-    );
+    expect(screen.getByTestId("brand-logo")).toHaveTextContent("Easy Catalog");
     expect(
       screen.getByRole("link", { name: "Örnek Koleksiyon" })
     ).toHaveAttribute("href", "/kategori/ornek-koleksiyon");

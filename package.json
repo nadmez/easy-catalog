@@ -1,6 +1,6 @@
 {
-  "name": "catalog-site",
-  "version": "0.1.0",
+  "name": "easy-catalog",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
