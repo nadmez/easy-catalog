@@ -13,6 +13,7 @@ import {
   validateAndNormalizeCatalog,
 } from "@/data/catalog-validation.js";
 import { createSampleCatalog } from "@/data/sample-catalog.js";
+import { setCachedCatalog } from "@/lib/catalog-cache";
 import { auth, getRtdbUrl } from "@/lib/firebase";
 
 function createApiError(message, status = 400, data = null) {
@@ -74,6 +75,7 @@ async function writeRemoteCatalog(rtdbUrl, catalog) {
       data
     );
   }
+  await setCachedCatalog(version, nextCatalog);
   return nextCatalog;
 }
 
