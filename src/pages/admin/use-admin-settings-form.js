@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { adminFetch } from "@/admin/api";
 import { ADMIN_SITE_SETTINGS_PATH } from "@/api/endpoints.js";
 import { useAdminCatalog } from "@/admin/use-admin-catalog";
+import { useAdminFeedback } from "@/components/admin/AdminFeedback";
 import { ALLOWED_CURRENCIES } from "@/data/catalog-validation";
 import { HOME_SHOWCASE_SECTIONS } from "@/data/home-sections";
 import { MAIN_NAV_CATEGORIES, SHOWROOM_CONTACT } from "@/data/navigation";
@@ -67,8 +68,10 @@ export function useAdminSettingsForm() {
     error,
     invalidate,
   } = useAdminCatalog();
+  const { isBusy, runWithFeedback } = useAdminFeedback();
   const [form, setForm] = useState(null);
   const [message, setMessage] = useState("");
+  const savingRef = useRef(false);
 
   useEffect(() => {
     if (catalog) setForm(settingsFromCatalog(catalog));
@@ -83,15 +86,26 @@ export function useAdminSettingsForm() {
 
   async function save(event) {
     event.preventDefault();
+    if (savingRef.current || isBusy) {
+      return;
+    }
+    savingRef.current = true;
     try {
-      await adminFetch(ADMIN_SITE_SETTINGS_PATH, {
-        method: "PUT",
-        body: form,
-      });
-      await invalidate();
-      setMessage("Ayarlar kaydedildi.");
+      await runWithFeedback(
+        async () => {
+          await adminFetch(ADMIN_SITE_SETTINGS_PATH, {
+            method: "PUT",
+            body: form,
+          });
+          await invalidate();
+          setMessage("Ayarlar kaydedildi.");
+        },
+        { toastMessage: "Ayarlar başarıyla kaydedildi." }
+      );
     } catch (err) {
       setMessage(err.message);
+    } finally {
+      savingRef.current = false;
     }
   }
 

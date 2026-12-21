@@ -8,6 +8,10 @@ import { normalizeTurkishSearch } from "@/data/catalog-query";
 import AdminConfirmDialog from "@/components/admin/AdminConfirmDialog";
 import IconButton from "@/components/admin/IconButton";
 import { StockBadge } from "@/components/admin/AdminChip";
+import {
+  AdminFeedbackHost,
+  useAdminFeedback,
+} from "@/components/admin/AdminFeedback";
 import { formatCatalogPrice } from "@/utils/format-price";
 
 export default function AdminProductsPage() {
@@ -25,6 +29,7 @@ export default function AdminProductsPage() {
   const [variant, setVariant] = useState("");
   const [message, setMessage] = useState("");
   const [pendingDelete, setPendingDelete] = useState(null);
+  const { runWithFeedback } = useAdminFeedback();
 
   const products = useMemo(() => {
     const query = normalizeTurkishSearch(search.trim());
@@ -53,13 +58,20 @@ export default function AdminProductsPage() {
     };
     delete copy.id;
     try {
-      const saved = await adminFetch(ADMIN_PRODUCTS_PATH, {
-        method: "POST",
-        body: copy,
-      });
-      await invalidate();
-      const created = saved.products.find((item) => item.slug === copy.slug);
-      if (created) navigate(`/admin/urunler/${created.id}`);
+      await runWithFeedback(
+        async () => {
+          const saved = await adminFetch(ADMIN_PRODUCTS_PATH, {
+            method: "POST",
+            body: copy,
+          });
+          await invalidate();
+          const created = saved.products.find(
+            (item) => item.slug === copy.slug
+          );
+          if (created) navigate(`/admin/urunler/${created.id}`);
+        },
+        { toastMessage: "Ürün başarıyla çoğaltıldı." }
+      );
     } catch (err) {
       setMessage(err.message);
     }
@@ -68,10 +80,15 @@ export default function AdminProductsPage() {
   async function deleteProduct() {
     if (!pendingDelete) return;
     try {
-      await adminFetch(adminProductPath(pendingDelete.id), {
-        method: "DELETE",
-      });
-      await invalidate();
+      await runWithFeedback(
+        async () => {
+          await adminFetch(adminProductPath(pendingDelete.id), {
+            method: "DELETE",
+          });
+          await invalidate();
+        },
+        { toastMessage: "Ürün başarıyla silindi." }
+      );
     } catch (err) {
       setMessage(err.message);
     }
@@ -238,6 +255,7 @@ export default function AdminProductsPage() {
         confirmLabel="Sil"
         onConfirm={deleteProduct}
       />
+      <AdminFeedbackHost />
     </div>
   );
 }

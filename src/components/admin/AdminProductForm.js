@@ -21,6 +21,10 @@ import {
   adminAttributePath,
   adminProductPath,
 } from "@/api/endpoints.js";
+import {
+  AdminFeedbackHost,
+  useAdminFeedback,
+} from "@/components/admin/AdminFeedback";
 import AdminImageModal from "@/components/admin/AdminImageModal";
 import CategoryCheckboxList from "@/components/admin/CategoryCheckboxList";
 import { generateVariantRows } from "@/admin/variants";
@@ -180,6 +184,7 @@ export default function AdminProductForm({
   const [imageModal, setImageModal] = useState(null);
   const descriptionRef = useRef(null);
   const [initialFormSnapshot] = useState(() => JSON.stringify(form));
+  const { runWithFeedback } = useAdminFeedback();
   const isNew = currentId === null;
 
   useEffect(() => {
@@ -250,27 +255,32 @@ export default function AdminProductForm({
     if (!attribute || !form.newTermName.trim()) return;
     const termSlug = toKebabSlug(form.newTermName);
     try {
-      await adminFetch(adminAttributePath(attribute.slug), {
-        method: "PUT",
-        body: {
-          name: attribute.name,
-          slug: attribute.slug,
-          terms: [
-            ...attribute.terms.map((term) => ({
-              name: term.name,
-              slug: term.slug,
-              previousSlug: term.slug,
-              ...(term.swatch ? { swatch: term.swatch } : {}),
-            })),
-            {
-              name: form.newTermName,
-              slug: termSlug,
-              ...(form.newTermSwatch ? { swatch: form.newTermSwatch } : {}),
+      await runWithFeedback(
+        async () => {
+          await adminFetch(adminAttributePath(attribute.slug), {
+            method: "PUT",
+            body: {
+              name: attribute.name,
+              slug: attribute.slug,
+              terms: [
+                ...attribute.terms.map((term) => ({
+                  name: term.name,
+                  slug: term.slug,
+                  previousSlug: term.slug,
+                  ...(term.swatch ? { swatch: term.swatch } : {}),
+                })),
+                {
+                  name: form.newTermName,
+                  slug: termSlug,
+                  ...(form.newTermSwatch ? { swatch: form.newTermSwatch } : {}),
+                },
+              ],
             },
-          ],
+          });
+          await invalidate();
         },
-      });
-      await invalidate();
+        { toastMessage: "Terim başarıyla eklendi." }
+      );
       toggleTerm(attribute.slug, termSlug);
       patch({ newTermName: "", newTermSwatch: "" });
     } catch (err) {
@@ -282,16 +292,25 @@ export default function AdminProductForm({
     event.preventDefault();
     const payload = productPayloadFromForm(form);
     try {
-      const saved = isNew
-        ? await adminFetch(ADMIN_PRODUCTS_PATH, {
-            method: "POST",
-            body: payload,
-          })
-        : await adminFetch(adminProductPath(currentId), {
-            method: "PUT",
-            body: payload,
-          });
-      await invalidate();
+      const saved = await runWithFeedback(
+        async () => {
+          const result = isNew
+            ? await adminFetch(ADMIN_PRODUCTS_PATH, {
+                method: "POST",
+                body: payload,
+              })
+            : await adminFetch(adminProductPath(currentId), {
+                method: "PUT",
+                body: payload,
+              });
+          await invalidate();
+          return result;
+        },
+        {
+          toastMessage: "Ürün Başarıyla Kaydedildi",
+          toastTestId: "admin-product-toast",
+        }
+      );
       setMessage("Ürün kaydedildi.");
       onSaved?.();
       if (isNew) {
@@ -929,6 +948,7 @@ export default function AdminProductForm({
           {message}
         </p>
       ) : null}
+      <AdminFeedbackHost />
     </form>
   );
 }

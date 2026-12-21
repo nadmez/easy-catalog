@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { useAdminAuth } from "@/components/admin/AdminAuthGate";
+import { AdminFeedbackHost } from "@/components/admin/AdminFeedback";
 
 const links = [
   { to: "/admin", label: "Dashboard", end: true, Icon: LayoutDashboard },
@@ -192,6 +193,7 @@ export default function AdminLayout() {
       className="admin-pointer min-h-screen bg-stone-100 text-stone-900"
       data-testid="admin-shell"
     >
+      <AdminFeedbackHost />
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col md:flex-row">
         <aside
           data-testid="admin-desktop-sidebar"

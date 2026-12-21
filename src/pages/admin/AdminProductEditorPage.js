@@ -1,20 +1,12 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
+import { AdminFeedbackHost } from "@/components/admin/AdminFeedback";
 import AdminProductForm from "@/components/admin/AdminProductForm";
 import { useAdminCatalog } from "@/admin/use-admin-catalog";
 
 export default function AdminProductEditorPage() {
   const { id } = useParams();
-  const location = useLocation();
   const navigate = useNavigate();
-  const [showSavedToast, setShowSavedToast] = useState(
-    () => location.state?.productSaved === true
-  );
   const isNew = !id || id === "yeni";
-
-  useEffect(() => {
-    if (location.state?.productSaved === true) setShowSavedToast(true);
-  }, [location.state]);
   const {
     data: catalog,
     isPending,
@@ -64,12 +56,7 @@ export default function AdminProductEditorPage() {
           productId={isNew ? null : Number(id)}
           catalog={catalog}
           invalidate={invalidate}
-          onSaved={() => setShowSavedToast(true)}
-          onCreated={(createdId) =>
-            navigate(`/admin/urunler/${createdId}`, {
-              state: { productSaved: true },
-            })
-          }
+          onCreated={(createdId) => navigate(`/admin/urunler/${createdId}`)}
         />
       </div>
     );
@@ -78,15 +65,7 @@ export default function AdminProductEditorPage() {
   return (
     <>
       {page}
-      {showSavedToast ? (
-        <div
-          role="status"
-          data-testid="admin-product-toast"
-          className="fixed right-4 bottom-4 z-50 rounded-md bg-stone-900 px-4 py-3 text-sm font-medium text-white shadow-lg"
-        >
-          Ürün Başarıyla Kaydedildi
-        </div>
-      ) : null}
+      <AdminFeedbackHost />
     </>
   );
 }
